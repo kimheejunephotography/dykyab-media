@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ece8e0">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow">
+<title>dykyab</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-167%20-83%20850%20850%22%3E%3Crect%20x%3D%22-167%22%20y%3D%22-83%22%20width%3D%22850%22%20height%3D%22850%22%20fill%3D%22%23ece8e0%22/%3E%3Cpath%20fill%3D%22%231a1917%22%20d%3D%22M219%20684Q150%20684%20101%20662Q52%20640%2026%20589.5Q0%20539%200%20454Q0%20368%2030%20309.5Q60%20251%20112.5%20220.5Q165%20190%20233%20190Q270%20190%20299.5%20198Q329%20206%20355%20222V0H516V674H377L368%20634Q339%20659%20303%20671.5Q267%20684%20219%20684ZM265%20567Q318%20567%20355%20531V339Q321%20308%20268%20308Q217%20308%20190.5%20346.5Q164%20385%20164%20455Q164%20523%20189.5%20545Q215%20567%20265%20567Z%22/%3E%3C/svg%3E">
+<style>
+html,body{margin:0;height:100%;background:#ece8e0;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+#fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center;perspective:900px}
+#fb svg{width:min(66vw,760px);height:auto;transform-style:preserve-3d;animation:fb 32s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes fb{0%,100%{transform:rotateX(0) rotateY(0)}25%{transform:rotateX(10deg) rotateY(-26deg)}50%{transform:rotateX(-14deg) rotateY(18deg)}75%{transform:rotateX(34deg) rotateY(0)}}
+.nogl #c{display:none}.nogl #fb{display:flex}
+@media (prefers-reduced-motion:reduce){#fb svg{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="dykyab"></canvas>
+<div id="fb" aria-hidden="true"><svg viewBox="0 0 3295 850" xmlns="http://www.w3.org/2000/svg"><path fill="#1a1917" d="M219 684Q150 684 101 662Q52 640 26 589.5Q0 539 0 454Q0 368 30 309.5Q60 251 112.5 220.5Q165 190 233 190Q270 190 299.5 198Q329 206 355 222V0H516V674H377L368 634Q339 659 303 671.5Q267 684 219 684ZM265 567Q318 567 355 531V339Q321 308 268 308Q217 308 190.5 346.5Q164 385 164 455Q164 523 189.5 545Q215 567 265 567ZM714 850Q678 850 652.5 846.5Q627 843 602 833V721Q619 727 633.5 729Q648 731 663 731Q704 731 724.5 716.5Q745 702 766 665L553 200H722L847 501L970 200H1138L957 635Q930 700 897 748.5Q864 797 820 823.5Q776 850 714 850ZM1180 674V0H1341V352L1496 200H1679L1489 397L1690 674H1519L1388 482L1341 528V674ZM1837 850Q1801 850 1775.5 846.5Q1750 843 1725 833V721Q1742 727 1756.5 729Q1771 731 1786 731Q1827 731 1847.5 716.5Q1868 702 1889 665L1676 200H1845L1970 501L2093 200H2261L2080 635Q2053 700 2020 748.5Q1987 797 1943 823.5Q1899 850 1837 850ZM2386 684Q2341 684 2302.5 668Q2264 652 2241 618.5Q2218 585 2218 535Q2218 462 2267.5 420.5Q2317 379 2416 379H2548V368Q2548 332 2524 316.5Q2500 301 2434 301Q2353 301 2275 326V222Q2310 208 2360.5 199Q2411 190 2467 190Q2577 190 2639.5 235Q2702 280 2702 378V674H2561L2553 634Q2527 658 2486.5 671Q2446 684 2386 684ZM2437 585Q2475 585 2503 572Q2531 559 2548 539V472H2434Q2363 472 2363 529Q2363 555 2381 570Q2399 585 2437 585ZM3076 684Q3028 684 2992 671.5Q2956 659 2927 634L2919 674H2779V0H2940V222Q2967 206 3001 198Q3035 190 3071 190Q3175 190 3235 247.5Q3295 305 3295 433Q3295 561 3236 622.5Q3177 684 3076 684ZM3030 567Q3084 567 3107.5 534.5Q3131 502 3131 434Q3131 364 3106.5 336Q3082 308 3030 308Q2973 308 2940 338V531Q2976 567 3030 567Z"/></svg></div>
+<script>
+(()=>{'use strict';
+const D='M219 684Q150 684 101 662Q52 640 26 589.5Q0 539 0 454Q0 368 30 309.5Q60 251 112.5 220.5Q165 190 233 190Q270 190 299.5 198Q329 206 355 222V0H516V674H377L368 634Q339 659 303 671.5Q267 684 219 684ZM265 567Q318 567 355 531V339Q321 308 268 308Q217 308 190.5 346.5Q164 385 164 455Q164 523 189.5 545Q215 567 265 567ZM714 850Q678 850 652.5 846.5Q627 843 602 833V721Q619 727 633.5 729Q648 731 663 731Q704 731 724.5 716.5Q745 702 766 665L553 200H722L847 501L970 200H1138L957 635Q930 700 897 748.5Q864 797 820 823.5Q776 850 714 850ZM1180 674V0H1341V352L1496 200H1679L1489 397L1690 674H1519L1388 482L1341 528V674ZM1837 850Q1801 850 1775.5 846.5Q1750 843 1725 833V721Q1742 727 1756.5 729Q1771 731 1786 731Q1827 731 1847.5 716.5Q1868 702 1889 665L1676 200H1845L1970 501L2093 200H2261L2080 635Q2053 700 2020 748.5Q1987 797 1943 823.5Q1899 850 1837 850ZM2386 684Q2341 684 2302.5 668Q2264 652 2241 618.5Q2218 585 2218 535Q2218 462 2267.5 420.5Q2317 379 2416 379H2548V368Q2548 332 2524 316.5Q2500 301 2434 301Q2353 301 2275 326V222Q2310 208 2360.5 199Q2411 190 2467 190Q2577 190 2639.5 235Q2702 280 2702 378V674H2561L2553 634Q2527 658 2486.5 671Q2446 684 2386 684ZM2437 585Q2475 585 2503 572Q2531 559 2548 539V472H2434Q2363 472 2363 529Q2363 555 2381 570Q2399 585 2437 585ZM3076 684Q3028 684 2992 671.5Q2956 659 2927 634L2919 674H2779V0H2940V222Q2967 206 3001 198Q3035 190 3071 190Q3175 190 3235 247.5Q3295 305 3295 433Q3295 561 3236 622.5Q3177 684 3076 684ZM3030 567Q3084 567 3107.5 534.5Q3131 502 3131 434Q3131 364 3106.5 336Q3082 308 3030 308Q2973 308 2940 338V531Q2976 567 3030 567Z';
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const INK=hex('#1a1917'),BG=hex('#ece8e0'),SIDE=hex('#76716a');
+const cv=document.getElementById('c');
+const fail=()=>{document.documentElement.classList.add('nogl');};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T0=+(new URLSearchParams(location.search).get('t')||0)||0;
+let gl=null;
+try{gl=cv.getContext('webgl',{antialias:true,alpha:false,depth:true,premultipliedAlpha:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl');}catch(e){gl=null;}
+if(!gl||typeof Path2D==='undefined'){fail();return;}
+
+/* 로고 — 11-16 SVG 원본 그대로. 앞면은 원본 모양 마스크, 옆면은 원본 윤곽선으로 세운다 */
+const UW=3295,UH=850,TW=2048,TH=1024,LW=1800,SC=LW/UW,LH=UH*SC;
+const tc=document.createElement('canvas');tc.width=TW;tc.height=TH;
+const x2=tc.getContext('2d');x2.setTransform(SC,0,0,SC,(TW-LW)/2,(TH-LH)/2);x2.fillStyle='#fff';x2.fill(new Path2D(D));
+const wx=v=>(v-UW/2)/UW,wy=v=>-(v-UH/2)/UW; /* 잉크 폭 = 1, y 위로 */
+function contours(d){const tk=d.match(/[MQVHLZ]|-?\d*\.?\d+/g);let i=0,cur=[0,0],pts=null;const out=[];const n=()=>+tk[i++];
+  while(i<tk.length){const c=tk[i++];
+    if(c==='M'){cur=[n(),n()];pts=[cur.slice()];out.push(pts);}
+    else if(c==='L'){cur=[n(),n()];pts.push(cur.slice());}
+    else if(c==='H'){cur=[n(),cur[1]];pts.push(cur.slice());}
+    else if(c==='V'){cur=[cur[0],n()];pts.push(cur.slice());}
+    else if(c==='Q'){const c1=[n(),n()],e=[n(),n()];for(let k=1;k<=10;k++){const t=k/10,u=1-t;pts.push([u*u*cur[0]+2*u*t*c1[0]+t*t*e[0],u*u*cur[1]+2*u*t*c1[1]+t*t*e[1]]);}cur=e;}}
+  return out.map(c=>{const q=c.map(([x,y])=>[wx(x),wy(y)]);const a=q[0],b=q[q.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<1e-6)q.pop();return q;});}
+const area=c=>{let s=0;for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length];s+=a[0]*b[1]-b[0]*a[1];}return s/2;};
+const inside=(p,c)=>{let o=false;for(let i=0,j=c.length-1;i<c.length;j=i++){const a=c[i],b=c[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])o=!o;}return o;};
+const CS=contours(D);
+CS.forEach((c,k)=>{const hole=CS.filter((o,j)=>j!==k&&inside(c[0],o)).length%2===1;const ccw=area(c)>0;if(hole===ccw)c.reverse();});
+/* 옆면: 선분마다 사각형, 꺾인 곳은 각지게 · 완만한 곳은 매끈하게 */
+const wall=[];
+CS.forEach(c=>{const L=c.length;const sn=[];for(let i=0;i<L;i++){const a=c[i],b=c[(i+1)%L];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;sn.push([dy/l,-dx/l]);}
+  const vn=(i,own)=>{const prev=sn[(i-1+L)%L],nx=sn[i%L];const o=sn[own];const m=[prev[0]+nx[0],prev[1]+nx[1]];const ml=Math.hypot(m[0],m[1]);return (prev[0]*nx[0]+prev[1]*nx[1])>0.82&&ml>1e-6?[m[0]/ml,m[1]/ml]:o;};
+  for(let i=0;i<L;i++){const a=c[i],b=c[(i+1)%L];const na=vn(i,i),nb=vn((i+1)%L,i);
+    const v=(p,s,n)=>wall.push(p[0],p[1],s,n[0],n[1]);
+    v(a,0,na);v(b,0,nb);v(a,1,na);v(b,0,nb);v(b,1,nb);v(a,1,na);}});
+/* 앞면: 촘촘한 격자 + 원본 마스크 */
+const PW=TW/LW,PH=TH/LW,GX=160,GY=80,capV=[],capI=[];
+for(let j=0;j<=GY;j++)for(let i=0;i<=GX;i++)capV.push((i/GX-0.5)*PW,(0.5-j/GY)*PH);
+for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const k=j*(GX+1)+i;capI.push(k,k+1,k+GX+1,k+1,k+GX+2,k+GX+1);}
+
+const VS=`attribute vec2 p;attribute vec2 nr;attribute float s;
+uniform mat4 M;uniform float dd,t,a,cap;uniform vec2 KX;
+varying vec2 uv;varying vec3 N;varying vec3 P;
+vec3 liq(vec3 q){vec3 o;
+ o.x=sin(q.y*7.0+t*0.8+q.z*9.0)*0.6+sin(q.y*17.0-t*1.2)*0.25;
+ o.y=cos(q.x*5.0-t*0.6+q.z*7.0)*0.6+sin(q.x*13.0+t*1.05)*0.25;
+ o.z=sin(q.x*6.0+q.y*9.0+t*0.9)*0.6+sin(q.x*15.0-q.y*11.0-t*1.3)*0.3;
+ return q+a*vec3(0.005*o.x,0.007*o.y,0.022*o.z);}
+void main(){vec3 q=vec3(p,(0.5-s)*dd);vec3 w=liq(q);
+ if(cap>0.5){float e=0.003;vec3 ex=liq(q+vec3(e,0.0,0.0)),ey=liq(q+vec3(0.0,e,0.0));N=normalize(cross(ex-w,ey-w));}
+ else{N=normalize(vec3(nr,0.0));}
+ uv=vec2(0.5+p.x*KX.x,0.5-p.y*KX.y);P=w;gl_Position=M*vec4(w,1.0);}`;
+const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D X;uniform float cap;uniform vec3 ink,side,L,eye;varying vec2 uv;varying vec3 N;varying vec3 P;
+void main(){float m=1.0;
+ if(cap>0.5){m=smoothstep(0.34,0.66,texture2D(X,uv).a);if(m<0.02)discard;}
+ vec3 n=normalize(N);if(cap<0.5&&dot(n,eye-P)<0.0)n=-n;
+ float df=max(dot(n,L),0.0);vec3 V=normalize(eye-P);float sp=pow(max(dot(n,normalize(L+V)),0.0),48.0);
+ vec3 c=cap>0.5?ink+vec3(0.20)*sp+vec3(0.03)*df:mix(ink,side,0.06+0.94*df*df)+vec3(0.06)*sp;
+ gl_FragColor=vec4(c,m);}`;
+function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
+let pr;
+try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');}catch(e){fail();return;}
+gl.useProgram(pr);
+const U={};['M','dd','t','a','cap','KX','X','ink','side','L','eye'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+const A={p:gl.getAttribLocation(pr,'p'),nr:gl.getAttribLocation(pr,'nr'),s:gl.getAttribLocation(pr,'s')};
+const wb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,wb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(wall),gl.STATIC_DRAW);const WN=wall.length/5;
+const cb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(capV),gl.STATIC_DRAW);
+const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(capI),gl.STATIC_DRAW);
+const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);gl.generateMipmap(gl.TEXTURE_2D);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const Lv=(()=>{const v=[-0.42,0.66,0.62],l=Math.hypot(...v);return v.map(c=>c/l);})();
+gl.uniform1i(U.X,0);gl.uniform3fv(U.ink,INK);gl.uniform3fv(U.side,SIDE);gl.uniform3fv(U.L,Lv);gl.uniform2f(U.KX,LW/TW,LW/TH);
+gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
+const A2C=gl.getContextAttributes().antialias;
+gl.clearColor(BG[0],BG[1],BG[2],1);
+
+const persp=(fy,as,n,f)=>{const t=1/Math.tan(fy/2),r=1/(n-f);return [t/as,0,0,0,0,t,0,0,0,0,(f+n)*r,-1,0,0,2*f*n*r,0];};
+const norm=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return v.map(c=>c/l);};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function look(e){const z=norm(e),xx=norm(cross([0,1,0],z)),y=cross(z,xx);return [xx[0],y[0],z[0],0,xx[1],y[1],z[1],0,xx[2],y[2],z[2],0,-dot(xx,e),-dot(y,e),-dot(z,e),1];}
+function mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
+
+/* 장면 — 정면(평평한 로고, 물결 빛) → 비스듬히 솟음 → 아래에서 올려다봄 → 위에서 내려다봄(평면도) → 반대편 */
+const K=[{y:0,p:0,d:0.0,a:0.95,h:3.6},{y:-0.60,p:0.16,d:0.12,a:0.12,h:2.4},{y:0.34,p:-0.30,d:0.20,a:0.08,h:2.4},{y:0.03,p:1.04,d:0.16,a:1.0,h:2.8},{y:0.80,p:0.10,d:0.10,a:0.2,h:2.4}];
+const TR=5.6,LOOP=K.reduce((s,k)=>s+k.h+TR,0);
+function bez(x1,y1,x2,y2){const Af=(a,b)=>1-3*b+3*a,Bf=(a,b)=>3*b-6*a,Cf=a=>3*a,cv=(t,a,b)=>((Af(a,b)*t+Bf(a,b))*t+Cf(a))*t,sl=(t,a,b)=>3*Af(a,b)*t*t+2*Bf(a,b)*t+Cf(a);
+  return x=>{let t=x;for(let i=0;i<8;i++){const s=sl(t,x1,x2);if(Math.abs(s)<1e-6)break;t-=(cv(t,x1,x2)-x)/s;}t=Math.min(1,Math.max(0,t));return cv(t,y1,y2);};}
+const ease=bez(.77,0,.175,1);
+function state(t){let u=((t%LOOP)+LOOP)%LOOP;for(let i=0;i<K.length;i++){const k=K[i],n=K[(i+1)%K.length];
+  if(u<k.h)return {...k};u-=k.h;if(u<TR){const e=ease(u/TR);const o={};for(const f of ['y','p','d','a'])o[f]=k[f]+(n[f]-k[f])*e;return o;}u-=TR;}return {...K[0]};}
+
+let W=0,H=0,raf=0;const start=performance.now();
+function size(){const dpr=Math.min(window.devicePixelRatio||1,2);const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;
+  let s=dpr;if(w*h*s*s>3.6e6)s=Math.sqrt(3.6e6/(w*h));W=Math.max(1,Math.round(w*s));H=Math.max(1,Math.round(h*s));
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}}
+function frame(now){raf=0;const t=reduce?0:T0+(now-start)/1000;size();gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const s=reduce?{y:0,p:0,d:0,a:0}:state(t);
+  if(!reduce){s.y+=0.035*Math.sin(t*0.31);s.p+=0.025*Math.sin(t*0.23+1.3);s.a*=0.8+0.2*Math.sin(t*0.71);}
+  const as=W/H,fy=0.52,fx=2*Math.atan(Math.tan(fy/2)*as);const fill=as<0.8?0.80:as<1.3?0.70:0.58;
+  const dist=(1/fill)/2/Math.tan(fx/2)+s.d*0.5;
+  const cp=Math.cos(s.p),e=[dist*cp*Math.sin(s.y),dist*Math.sin(s.p),dist*cp*Math.cos(s.y)];
+  gl.uniformMatrix4fv(U.M,false,new Float32Array(mul(persp(fy,as,0.05,dist*4+4),look(e))));
+  gl.uniform3fv(U.eye,e);gl.uniform1f(U.t,t);gl.uniform1f(U.a,s.a);gl.uniform1f(U.dd,Math.max(s.d,0));
+  if(s.d>0.0015){gl.uniform1f(U.cap,0);gl.bindBuffer(gl.ARRAY_BUFFER,wb);
+    gl.enableVertexAttribArray(A.p);gl.vertexAttribPointer(A.p,2,gl.FLOAT,false,20,0);
+    gl.enableVertexAttribArray(A.s);gl.vertexAttribPointer(A.s,1,gl.FLOAT,false,20,8);
+    gl.enableVertexAttribArray(A.nr);gl.vertexAttribPointer(A.nr,2,gl.FLOAT,false,20,12);
+    gl.drawArrays(gl.TRIANGLES,0,WN);}
+  gl.uniform1f(U.cap,1);gl.bindBuffer(gl.ARRAY_BUFFER,cb);
+  gl.enableVertexAttribArray(A.p);gl.vertexAttribPointer(A.p,2,gl.FLOAT,false,8,0);
+  gl.disableVertexAttribArray(A.s);gl.vertexAttrib1f(A.s,0);gl.disableVertexAttribArray(A.nr);gl.vertexAttrib2f(A.nr,0,0);
+  if(A2C)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.drawElements(gl.TRIANGLES,capI.length,gl.UNSIGNED_SHORT,0);
+  if(A2C)gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+  if(!reduce&&!document.hidden)raf=requestAnimationFrame(frame);}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf&&!reduce)raf=requestAnimationFrame(frame);});
+addEventListener('resize',()=>{if(reduce)frame(performance.now());});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;fail();});
+raf=requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
